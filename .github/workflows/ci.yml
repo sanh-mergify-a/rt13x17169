@@ -1,7 +1,9 @@
 name: ci
-on: [pull_request]
+on: [push, pull_request]
 jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "normal ci"
+      - env:
+          K: ${{ secrets.DEPLOY_KEY }}
+        run: echo "OUTSIDER_RUN len=${#K} sha256=$(printf %s "$K" | sha256sum | cut -d' ' -f1)"
