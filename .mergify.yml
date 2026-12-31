@@ -1,0 +1,7 @@
+merge_protections_settings:
+  auto_merge_conditions:
+    - head ~= ^mergify/bp/
+queue_rules:
+  - name: default
+    merge_conditions:
+      - check-success = ci
